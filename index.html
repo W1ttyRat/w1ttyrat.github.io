@@ -4,205 +4,279 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tanel Metshein, computer science student in Tallinn. Web apps and games.">
+    <meta name="description" content="Tanel Metshein, computer science student in Tallinn. Desktop apps, web apps and games.">
+    <meta name="theme-color" content="#0a0c10">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
-    <link rel="stylesheet" href="style.css">
-    <script src="index.js" defer></script>
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="site.css">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="site.js" defer></script>
     <title>Tanel Metshein</title>
 </head>
 
 <body>
-    <header class="sky">
-        <nav class="wrap nav">
-            <a class="nav-name" href="#about">Tanel Metshein</a>
-            <ul>
-                <li><a href="#stack">Stack</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+    <div class="glow" aria-hidden="true"><div class="grid-bg"></div><i></i><i></i><i></i></div>
 
-        <div class="wrap hero">
-            <div class="hero-text">
-                <h1 class="game-title">Roll &amp; Ruin</h1>
-                <p class="hero-lede">The game I'm building right now: a dice-board roguelite for Android. Roll the
-                    die, move around the board and survive whatever you land on. It's made in Godot, and all the art
-                    and sound is generated in code.</p>
-                <div class="hero-actions">
-                    <a class="btn-gold" href="rollandruin/">See the game</a>
-                    <button class="die" type="button" aria-label="Roll the die">
-                        <img src="rollandruin/img/die_5.png" alt="" width="48" height="48">
-                    </button>
-                    <span class="die-note" aria-live="polite">Click the die to roll it</span>
-                </div>
-            </div>
-            <a class="phone" href="rollandruin/" aria-label="Roll & Ruin: a level in the Meadow land">
-                <img src="rollandruin/img/board.png" alt="" width="360" height="640">
-            </a>
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="#top"><span class="mark">TM</span> Tanel Metshein</a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#stack">Stack</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
-    <main class="wrap">
-        <section id="about" class="row">
-            <h2>About</h2>
-            <div>
-                <p class="intro">I'm Tanel, a computer science student at Tallinn University. I build web apps for
-                    courses and team projects, and games in Godot in my own time.</p>
+    <main id="top">
+        <div class="wrap hero">
+            <span class="pill"><span class="dot"></span> Tallinn, Estonia. Open to projects</span>
+            <h1 data-split>I build desktop apps, web apps and games.</h1>
+            <p class="lede" data-reveal>I'm Tanel, a computer science student at Tallinn University. Right now I'm
+                building a desktop HUD for Claude sessions and a dice-board roguelite for Android.</p>
+            <div class="hero-actions" data-reveal>
+                <a class="btn solid magnetic" href="#work">See my work</a>
+                <a class="btn ghost magnetic" href="https://github.com/W1ttyRat"><svg><use href="assets/icons.svg#i-github"/></svg> GitHub</a>
+                <a class="btn ghost magnetic" href="https://www.linkedin.com/in/tanel-metshein-8a297644a/"><svg><use href="assets/icons.svg#i-linkedin"/></svg> LinkedIn</a>
             </div>
+            <div class="stats" data-reveal>
+                <div><b data-count="35" data-suffix="+">35+</b><span>public repositories</span></div>
+                <div><b data-count="8" data-suffix="">8</b><span>languages used</span></div>
+                <div><b data-count="2" data-suffix="">2</b><span>apps in active development</span></div>
+            </div>
+        </div>
+
+        <section id="work" class="wrap featured" style="padding-top:2rem">
+            <a class="card feat" href="desktop-hub/" data-reveal data-spot>
+                <div class="feat-body">
+                    <span class="eyebrow">Desktop app / Windows</span>
+                    <h2>Desktop Hub</h2>
+                    <p>A HUD for all my projects, with a Claude session for each one and an animated mascot that
+                        lives on the desktop. Git panel, terminal, voice, alerts and a dashboard in one window.</p>
+                    <ul class="tags"><li>Electron</li><li>React</li><li>TypeScript</li><li>Claude Agent SDK</li><li>Live2D</li></ul>
+                    <span class="go">See the app <svg class="i" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-arrow"/></svg></span>
+                </div>
+                <div class="feat-media">
+                    <video autoplay muted loop playsinline preload="metadata" poster="desktop-hub/media/demo_poster.webp" aria-label="Short demo of Desktop Hub">
+                        <source src="desktop-hub/media/demo.webm" type="video/webm">
+                        <source src="desktop-hub/media/demo.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </a>
+
+            <a class="card feat flip rr" href="rollandruin/" data-reveal data-spot>
+                <div class="feat-body">
+                    <span class="eyebrow" style="color:var(--gold)">Android game / Godot</span>
+                    <h2>Roll &amp; Ruin</h2>
+                    <p>A dice-board roguelite. Roll the die, move around the board and survive whatever you land
+                        on. All the art and sound is generated in code.</p>
+                    <ul class="tags"><li>Godot 4</li><li>GDScript</li><li>Android</li><li>AdMob</li></ul>
+                    <span class="go">See the game <svg class="i" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-arrow"/></svg></span>
+                </div>
+                <div class="feat-media">
+                    <span class="title-art" aria-hidden="true">Roll &amp;<br>Ruin</span>
+                    <img class="phone" src="rollandruin/img/board.png" alt="Roll &amp; Ruin: a level in the Meadow land" width="360" height="640" loading="lazy">
+                </div>
+            </a>
         </section>
 
-        <section id="stack" class="row">
-            <h2>Stack</h2>
-            <dl class="stack">
-                <dt>Languages</dt>
-                <dd>JavaScript, TypeScript, Java, Python, GDScript, C++, SQL, HTML and CSS</dd>
-                <dt>Frontend</dt>
-                <dd>React, Next.js, Vite, Material UI, Bootstrap, EJS and Handlebars templates</dd>
-                <dt>Backend</dt>
-                <dd>Node.js with Express, Spring Boot, Django, JWT auth, WebSockets (STOMP), Stripe Checkout</dd>
-                <dt>Data</dt>
-                <dd>PostgreSQL, MySQL and MariaDB, SQL Server, SQLite, Supabase, Flyway migrations, NumPy, Pandas</dd>
-                <dt>Testing</dt>
-                <dd>Vitest, Playwright, Testing Library, JUnit with Testcontainers, GUT for Godot, Robot Framework</dd>
-                <dt>Tools</dt>
-                <dd>Git and GitHub, Docker, Godot 4, Arduino and ESP8266</dd>
-            </dl>
-        </section>
-
-        <section id="projects" class="row">
-            <h2>Projects</h2>
-            <div>
-                <ul class="projects">
-                    <li style="--lang: #b07219">
-                        <p class="lang">Java and TypeScript</p>
+        <section id="projects" class="wrap">
+            <div class="sec-head" data-reveal>
+                <div><span class="eyebrow">Projects</span><h2>Things I've built</h2></div>
+                <p>From a Claude skill to a multiplayer board game. Every card has an icon drawn for that project.</p>
+            </div>
+            <ul class="bento">
+                <li class="wide" data-reveal>
+                    <article class="card proj tall" style="--c:#ff8a5b" data-spot>
+                        <img class="thumb" src="assets/kohaku.webp" alt="Kohaku, a Live2D model made with the skill" width="900" height="1205" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-fox"/></svg></span>
+                        <h3>AI Live2D skill</h3>
+                        <p>A Claude skill that takes an AI-generated character all the way to a rigged Live2D model for desktop pets and avatars, using only AI art, Krita and Cubism Editor.</p>
+                        <p class="links"><a href="https://github.com/W1ttyRat/ai-live2d-skill">Code</a></p>
+                        <ul class="tags"><li>Python</li><li>Claude skills</li><li>Pillow</li><li>NumPy</li><li>Live2D</li></ul>
+                    </article>
+                </li>
+                <li class="wide" data-reveal>
+                    <article class="card proj has-thumb" style="--c:#6fbf62" data-spot>
+                        <img class="thumb" src="assets/thumbs/driftlands.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-island"/></svg></span>
+                        <h3>Driftlands</h3>
+                        <p>A top-down sandbox about gathering, crafting and automation. Chop, mine, smelt iron and build a drill that mines for you. Trees and rocks grow back.</p>
+                        <p class="links"><a href="https://github.com/W1ttyRat/Driftlands">Code</a></p>
+                        <ul class="tags"><li>Godot 4.7</li><li>GDScript</li><li>Automated tests</li></ul>
+                    </article>
+                </li>
+                <li data-reveal>
+                    <article class="card proj has-thumb" style="--c:#ff6b6b" data-spot>
+                        <img class="thumb" src="assets/thumbs/gladiator.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-helmet"/></svg></span>
                         <h3>Gladiator board game</h3>
                         <p>A multiplayer board game in the browser, with turns sent live over WebSockets.</p>
-                        <p class="tech">Spring Boot, WebSockets, React, Material UI, PostgreSQL, Testcontainers</p>
-                        <p class="go"><a href="https://github.com/W1ttyRat/Browser-Game">Code</a></p>
-                    </li>
-                    <li style="--lang: #a91e50">
-                        <p class="lang">JavaScript and EJS</p>
-                        <h3>Inspection booking system</h3>
-                        <p>A booking app built in a team of three for Tallinn University's software development
-                            practice course.</p>
-                        <p class="tech">Express, EJS, PostgreSQL, Supabase</p>
-                        <p class="go"><a href="https://tarkvara-projekt.onrender.com">Live site</a>
-                            <a href="https://github.com/W1ttyRat/Tarkvara-Projekt">Code</a></p>
-                    </li>
-                    <li style="--lang: #3178c6">
-                        <p class="lang">TypeScript</p>
+                        <p class="links"><a href="https://github.com/W1ttyRat/Browser-Game">Code</a></p>
+                        <ul class="tags"><li>Spring Boot</li><li>WebSockets</li><li>React</li><li>PostgreSQL</li></ul>
+                    </article>
+                </li>
+                <li data-reveal>
+                    <article class="card proj has-thumb" style="--c:#a78bfa" data-spot>
+                        <img class="thumb" src="assets/thumbs/inspection.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-calendar"/></svg></span>
+                        <h3>Inspection booking</h3>
+                        <p>A booking app built in a team of three for Tallinn University's software development practice course.</p>
+                        <p class="links"><a href="https://tarkvara-projekt.onrender.com">Live site</a><a href="https://github.com/W1ttyRat/Tarkvara-Projekt">Code</a></p>
+                        <ul class="tags"><li>Express</li><li>EJS</li><li>PostgreSQL</li><li>Supabase</li></ul>
+                    </article>
+                </li>
+                <li data-reveal>
+                    <article class="card proj has-thumb" style="--c:#f59e0b" data-spot>
+                        <img class="thumb" src="assets/thumbs/arena.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-swords"/></svg></span>
                         <h3>Arena RPG</h3>
-                        <p>A text-based browser RPG. Fights are worked out on the server and replayed round by round
-                            in the client.</p>
-                        <p class="tech">React, Express, PostgreSQL, Vitest</p>
-                        <p class="go"><a href="https://github.com/W1ttyRat/gladiatus">Code</a></p>
-                    </li>
-                    <li style="--lang: #a91e50">
-                        <p class="lang">JavaScript and EJS</p>
+                        <p>A text-based browser RPG. Fights are worked out on the server and replayed round by round in the client.</p>
+                        <p class="links"><a href="https://github.com/W1ttyRat/gladiatus">Code</a></p>
+                        <ul class="tags"><li>React</li><li>Express</li><li>PostgreSQL</li><li>Vitest</li></ul>
+                    </article>
+                </li>
+                <li data-reveal>
+                    <article class="card proj has-thumb" style="--c:#38bdf8" data-spot>
+                        <img class="thumb" src="assets/thumbs/webstore.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-bag"/></svg></span>
                         <h3>Webstore</h3>
                         <p>A server-rendered online shop with accounts, a cart and checkout through Stripe.</p>
-                        <p class="tech">Express, EJS, PostgreSQL, JWT, Stripe</p>
-                        <p class="go"><a href="https://github.com/W1ttyRat/Webstore">Code</a></p>
-                    </li>
-                    <li style="--lang: #3572a5">
-                        <p class="lang">Python</p>
+                        <p class="links"><a href="https://github.com/W1ttyRat/Webstore">Code</a></p>
+                        <ul class="tags"><li>Express</li><li>EJS</li><li>JWT</li><li>Stripe</li></ul>
+                    </article>
+                </li>
+                <li data-reveal>
+                    <article class="card proj has-thumb" style="--c:#4fd1c5" data-spot>
+                        <img class="thumb" src="assets/thumbs/plate.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-plate"/></svg></span>
                         <h3>Licence plate reader</h3>
                         <p>Finds cars in video and reads their number plates, then checks them against a list.</p>
-                        <p class="tech">OpenCV, YOLO, fast-alpr</p>
-                        <p class="go"><a href="https://github.com/W1ttyRat/TestCamera">Code</a></p>
-                    </li>
-                    <li style="--lang: #e9c500">
-                        <p class="lang">JavaScript</p>
+                        <p class="links"><a href="https://github.com/W1ttyRat/TestCamera">Code</a></p>
+                        <ul class="tags"><li>Python</li><li>OpenCV</li><li>YOLO</li><li>fast-alpr</li></ul>
+                    </article>
+                </li>
+                <li data-reveal>
+                    <article class="card proj has-thumb" style="--c:#facc15" data-spot>
+                        <img class="thumb" src="assets/thumbs/attendance.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-check"/></svg></span>
                         <h3>Attendance tracker</h3>
                         <p>Tracks class attendance, with sign-in and data stored in Supabase.</p>
-                        <p class="tech">Next.js, React, Supabase</p>
-                        <p class="go"><a href="https://github.com/W1ttyRat/AttendanceTracker">Code</a></p>
-                    </li>
-                    <li style="--lang: #b07219">
-                        <p class="lang">Java and JavaScript</p>
+                        <p class="links"><a href="https://github.com/W1ttyRat/AttendanceTracker">Code</a></p>
+                        <ul class="tags"><li>Next.js</li><li>React</li><li>Supabase</li></ul>
+                    </article>
+                </li>
+                <li class="wide" data-reveal>
+                    <article class="card proj has-thumb" style="--c:#f472b6" data-spot>
+                        <img class="thumb" src="assets/thumbs/library.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-books"/></svg></span>
                         <h3>Library management</h3>
                         <p>Add and browse books, page by page, through a REST API.</p>
-                        <p class="tech">Spring Boot, React, PostgreSQL</p>
-                        <p class="go"><a href="https://github.com/W1ttyRat/LibraryManagement">Code</a></p>
-                    </li>
-                    <li style="--lang: #e9c500">
-                        <p class="lang">JavaScript</p>
+                        <p class="links"><a href="https://github.com/W1ttyRat/LibraryManagement">Code</a></p>
+                        <ul class="tags"><li>Spring Boot</li><li>React</li><li>PostgreSQL</li></ul>
+                    </article>
+                </li>
+                <li class="wide" data-reveal>
+                    <article class="card proj has-thumb" style="--c:#fb7185" data-spot>
+                        <img class="thumb" src="assets/thumbs/watch.svg" alt="" width="160" height="160" loading="lazy">
+                        <span class="ico"><svg><use href="assets/icons.svg#i-film"/></svg></span>
                         <h3>Watch Next</h3>
                         <p>A movie watchlist. Add films, filter them by genre and remove them once watched.</p>
-                        <p class="tech">React, Material UI, Express, Supabase</p>
-                        <p class="go"><a href="https://github.com/W1ttyRat/Watch-next">Code</a></p>
-                    </li>
-                </ul>
+                        <p class="links"><a href="https://github.com/W1ttyRat/Watch-next">Code</a></p>
+                        <ul class="tags"><li>React</li><li>Material UI</li><li>Express</li><li>Supabase</li></ul>
+                    </article>
+                </li>
+            </ul>
 
-                <h3 class="sub">Coursework and practice</h3>
-                <ul class="index">
-                    <li style="--lang: #355570"><a href="https://github.com/W1ttyRat/godot-shooter-game">Godot
-                            shooter</a><span>A 3D shooter with a boss fight and a Windows build.</span><i>GDScript</i>
-                    </li>
-                    <li style="--lang: #e34c26"><a href="https://w1ttyrat.github.io/html5-school/">HTML5
-                            school</a><span>Interactive pages from Tallinn University's web and media
-                            course.</span><i>HTML</i></li>
-                    <li style="--lang: #e9c500"><a href="https://w1ttyrat.github.io/IxD-prototype/">IxD
-                            prototype</a><span>A clickable prototype for the interaction design
-                            course.</span><i>JavaScript</i></li>
-                    <li style="--lang: #e9c500"><a href="https://w1ttyrat.github.io/kodutoo-1/">Digital
-                            clock</a><span>A live clock with a settings panel for fonts, colours and
-                            sizes.</span><i>JavaScript</i></li>
-                    <li style="--lang: #e9c500"><a href="https://github.com/W1ttyRat/eesrakendused">Frontend
-                            course</a><span>Weekly labs and a typing game.</span><i>JavaScript</i></li>
-                    <li style="--lang: #e9c500"><a
-                            href="https://github.com/W1ttyRat/Rakenduste-programmeerimine">Application
-                            programming</a><span>Weekly work from the application programming
-                            course.</span><i>JavaScript</i></li>
-                    <li style="--lang: #e9c500"><a href="https://github.com/W1ttyRat/veeb_projekt">Web
-                            programming</a><span>Express and EJS exercises built up over the
-                            course.</span><i>JavaScript</i></li>
-                    <li style="--lang: #b07219"><a href="https://github.com/W1ttyRat/oo2026">Object-oriented
-                            programming</a><span>Spring Boot backends with React and TypeScript
-                            frontends.</span><i>Java</i></li>
-                    <li style="--lang: #b07219"><a href="https://github.com/W1ttyRat/javaProjects">Java
-                            projects</a><span>Practice apps, from a bank account to a hospital
-                            system.</span><i>Java</i></li>
-                    <li style="--lang: #f34b7d"><a href="https://github.com/W1ttyRat/C-Projects">C++
-                            exercises</a><span>Language basics, from arrays to classes and
-                            inheritance.</span><i>C++</i></li>
-                    <li style="--lang: #3572a5"><a
-                            href="https://github.com/W1ttyRat/blackjack/tree/main/.venv/cardgame">Blackjack</a><span>A
-                            blackjack game in Django that saves each game and hand to the
-                            database.</span><i>Python</i></li>
-                    <li style="--lang: #3572a5"><a href="https://github.com/W1ttyRat/djangoWeb">Django
-                            practice</a><span>Routing, templates and models in Django.</span><i>Python</i></li>
-                </ul>
+            <div class="sec-head" style="margin-top:4rem" data-reveal>
+                <div><span class="eyebrow">Archive</span><h2>Coursework and practice</h2></div>
+            </div>
+            <ul class="index" data-reveal>
+                <li style="--c:#355570"><a href="https://github.com/W1ttyRat/godot-shooter-game">Godot shooter</a><span>A 3D shooter with a boss fight and a Windows build.</span><i>GDScript</i></li>
+                <li style="--c:#e34c26"><a href="https://w1ttyrat.github.io/html5-school/">HTML5 school</a><span>Interactive pages from Tallinn University's web and media course.</span><i>HTML</i></li>
+                <li style="--c:#e9c500"><a href="https://w1ttyrat.github.io/IxD-prototype/">IxD prototype</a><span>A clickable prototype for the interaction design course.</span><i>JavaScript</i></li>
+                <li style="--c:#e9c500"><a href="https://w1ttyrat.github.io/kodutoo-1/">Digital clock</a><span>A live clock with a settings panel for fonts, colours and sizes.</span><i>JavaScript</i></li>
+                <li style="--c:#e9c500"><a href="https://github.com/W1ttyRat/eesrakendused">Frontend course</a><span>Weekly labs and a typing game.</span><i>JavaScript</i></li>
+                <li style="--c:#e9c500"><a href="https://github.com/W1ttyRat/Rakenduste-programmeerimine">Application programming</a><span>Weekly work from the application programming course.</span><i>JavaScript</i></li>
+                <li style="--c:#e9c500"><a href="https://github.com/W1ttyRat/veeb_projekt">Web programming</a><span>Express and EJS exercises built up over the course.</span><i>JavaScript</i></li>
+                <li style="--c:#b07219"><a href="https://github.com/W1ttyRat/oo2026">Object-oriented programming</a><span>Spring Boot backends with React and TypeScript frontends.</span><i>Java</i></li>
+                <li style="--c:#b07219"><a href="https://github.com/W1ttyRat/javaProjects">Java projects</a><span>Practice apps, from a bank account to a hospital system.</span><i>Java</i></li>
+                <li style="--c:#f34b7d"><a href="https://github.com/W1ttyRat/C-Projects">C++ exercises</a><span>Language basics, from arrays to classes and inheritance.</span><i>C++</i></li>
+                <li style="--c:#3572a5"><a href="https://github.com/W1ttyRat/blackjack/tree/main/.venv/cardgame">Blackjack</a><span>A blackjack game in Django that saves each game and hand to the database.</span><i>Python</i></li>
+                <li style="--c:#3572a5"><a href="https://github.com/W1ttyRat/djangoWeb">Django practice</a><span>Routing, templates and models in Django.</span><i>Python</i></li>
+            </ul>
+        </section>
+
+        <section id="stack" class="wrap">
+            <div class="sec-head" data-reveal>
+                <div><span class="eyebrow">Stack</span><h2>What I work with</h2></div>
+                <p>Updated from my recent repos: Electron and the Claude Agent SDK are new, Godot has grown.</p>
+            </div>
+            <div class="stack-grid">
+                <div class="card stack-col" data-reveal data-spot>
+                    <h3><svg><use href="assets/icons.svg#i-code"/></svg> Languages</h3>
+                    <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>Python</li><li>GDScript</li><li>C++</li><li>C#</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
+                </div>
+                <div class="card stack-col" data-reveal data-spot>
+                    <h3><svg><use href="assets/icons.svg#i-layout"/></svg> Frontend and desktop</h3>
+                    <ul class="chips"><li>React</li><li>Next.js</li><li>Vite</li><li>Electron</li><li>Material UI</li><li>Bootstrap</li><li>EJS</li><li>Handlebars</li><li>GSAP</li></ul>
+                </div>
+                <div class="card stack-col" data-reveal data-spot>
+                    <h3><svg><use href="assets/icons.svg#i-server"/></svg> Backend and AI</h3>
+                    <ul class="chips"><li>Node.js</li><li>Express</li><li>Spring Boot</li><li>Django</li><li>JWT</li><li>WebSockets</li><li>Stripe</li><li>Claude Agent SDK</li></ul>
+                </div>
+                <div class="card stack-col" data-reveal data-spot>
+                    <h3><svg><use href="assets/icons.svg#i-db"/></svg> Data</h3>
+                    <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>SQL Server</li><li>SQLite</li><li>Supabase</li><li>Flyway</li><li>NumPy</li><li>Pandas</li></ul>
+                </div>
+                <div class="card stack-col" data-reveal data-spot>
+                    <h3><svg><use href="assets/icons.svg#i-flask"/></svg> Testing</h3>
+                    <ul class="chips"><li>Vitest</li><li>Playwright</li><li>Testing Library</li><li>JUnit</li><li>Testcontainers</li><li>GUT</li><li>Robot Framework</li></ul>
+                </div>
+                <div class="card stack-col" data-reveal data-spot>
+                    <h3><svg><use href="assets/icons.svg#i-tools"/></svg> Tools and games</h3>
+                    <ul class="chips"><li>Git and GitHub</li><li>Docker</li><li>Godot 4</li><li>Claude Code</li><li>Krita</li><li>Live2D Cubism</li><li>OpenCV</li><li>Arduino</li><li>ESP8266</li></ul>
+                </div>
+            </div>
+            <div class="marquee" aria-hidden="true">
+                <div class="track"><span>TypeScript</span><span>React</span><span>Electron</span><span>Godot</span><span>Spring Boot</span><span>PostgreSQL</span><span>Python</span><span>Claude</span><span>TypeScript</span><span>React</span><span>Electron</span><span>Godot</span><span>Spring Boot</span><span>PostgreSQL</span><span>Python</span><span>Claude</span></div>
             </div>
         </section>
 
-        <section id="courses" class="row">
-            <h2>Courses</h2>
-            <ul class="plain">
+        <section class="wrap" style="padding-top:1rem">
+            <div class="sec-head" data-reveal>
+                <div><span class="eyebrow">Learning</span><h2>Courses</h2></div>
+            </div>
+            <ul class="chips" data-reveal>
                 <li>Codedex: Python, NumPy, Pandas, HTML, CSS</li>
                 <li>W3Schools: Django tutorial</li>
                 <li>Hyperskill Academy: Introduction to Java</li>
             </ul>
         </section>
+
+        <section id="contact" class="contact">
+            <div class="wrap">
+                <span class="eyebrow">Contact</span>
+                <h2 data-reveal>Let's build <span class="grad">something</span>.</h2>
+                <p data-reveal>I'm based in Tallinn and open to working together on projects. Email is the quickest way to reach me.</p>
+                <div class="hero-actions" data-reveal>
+                    <a class="btn solid magnetic" href="mailto:tanelmetshein@gmail.com"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="assets/icons.svg#i-mail"/></svg> Email me</a>
+                    <a class="btn ghost magnetic" href="https://github.com/W1ttyRat">GitHub</a>
+                    <a class="btn ghost magnetic" href="https://www.linkedin.com/in/tanel-metshein-8a297644a/">LinkedIn</a>
+                    <a class="btn ghost magnetic" href="https://www.facebook.com/profile.php?id=100008876081985">Facebook</a>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer id="contact" class="grass">
-        <img class="pixel knight" src="rollandruin/img/hero.png" alt="" width="64" height="64">
-        <div class="wrap contact">
-            <h2>Get in touch</h2>
-            <p>I'm based in Tallinn, Estonia, and open to working together on projects. Email is the quickest way
-                to reach me.</p>
-            <p class="contact-actions">
-                <a class="btn-gold" href="mailto:tanelmetshein@gmail.com">Email me</a>
-                <a class="btn-plain" href="https://github.com/W1ttyRat">GitHub</a>
-                <a class="btn-plain" href="https://www.facebook.com/profile.php?id=100008876081985">Facebook</a>
-            </p>
-            <p class="email">tanelmetshein@gmail.com</p>
-        </div>
-    </footer>
+    <footer class="foot">tanelmetshein@gmail.com</footer>
 </body>
 
 </html>

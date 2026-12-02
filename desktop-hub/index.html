@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Desktop Hub: a Windows HUD for your projects, with a Claude session for each one and an animated desktop mascot.">
+    <meta name="theme-color" content="#0a0c10">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="../site.css">
+    <script>document.documentElement.classList.add('js')</script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="../site.js" defer></script>
+    <script src="hub.js" defer></script>
+    <title>Desktop Hub | Tanel Metshein</title>
+</head>
+
+<body>
+    <div class="glow" aria-hidden="true"><div class="grid-bg"></div><i></i><i></i><i></i></div>
+
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="../"><span class="mark">TM</span> Tanel Metshein</a>
+            <nav aria-label="Main">
+                <ul>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#try">Try it</a></li>
+                    <li><a href="#how">How it works</a></li>
+                    <li><a href="../">Home</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="wrap hub-hero">
+            <span class="pill"><span class="dot"></span> Personal project. Windows. Built from source</span>
+            <h1 data-reveal>Desktop <span class="grad">Hub</span></h1>
+            <p class="lede" data-reveal>A HUD for your projects, with a Claude session for each one and an animated
+                mascot that also lives on your desktop.</p>
+            <div class="hero-actions" data-reveal>
+                <a class="btn solid magnetic" href="https://github.com/W1ttyRat/desktop-hub"><svg><use href="../assets/icons.svg#i-github"/></svg> View on GitHub</a>
+                <a class="btn ghost magnetic" href="#demo"><svg><use href="../assets/icons.svg#i-play"/></svg> Watch the demo</a>
+            </div>
+
+            <figure id="demo" class="browser" data-reveal style="margin-bottom:0">
+                <div class="bar"><i></i><i></i><i></i><b>Desktop Hub: a short tour with demo projects</b></div>
+                <video controls muted loop playsinline preload="metadata" poster="media/demo_poster.webp" width="1280" height="720">
+                    <source src="media/demo.webm" type="video/webm">
+                    <source src="media/demo.mp4" type="video/mp4">
+                    <a href="media/demo.mp4">Watch the demo (MP4)</a>
+                </video>
+            </figure>
+        </div>
+
+        <section id="features" class="wrap">
+            <div class="sec-head" data-reveal>
+                <div><span class="eyebrow">Features</span><h2>Everything around a Claude session</h2></div>
+                <p>One window for the projects in your Documents folder, the sessions working on them and the tools around them.</p>
+            </div>
+            <div class="features">
+                <article class="card feature" data-reveal data-spot><div class="ico"><svg><use href="../assets/icons.svg#i-folder"/></svg></div><h3>Projects</h3><p>Lists your project folders with git activity, sorting, filters, pinning and a page for each project.</p></article>
+                <article class="card feature" data-reveal data-spot style="--accent:var(--hub-2)"><div class="ico"><svg><use href="../assets/icons.svg#i-chat"/></svg></div><h3>Sessions</h3><p>Claude Agent SDK sessions in tabs, with resume, permission presets, plan mode, folder trust and an optional new git worktree per session.</p></article>
+                <article class="card feature" data-reveal data-spot style="--accent:#ffcf3f"><div class="ico"><svg><use href="../assets/icons.svg#i-git"/></svg></div><h3>Git panel</h3><p>See changes, diffs and branches next to the chat, and rewind a session to an earlier message.</p></article>
+                <article class="card feature" data-reveal data-spot style="--accent:#3ddc84"><div class="ico"><svg><use href="../assets/icons.svg#i-terminal"/></svg></div><h3>Terminal and browser</h3><p>A terminal with saved commands, a built-in browser tab, a command palette (Ctrl+K) and a global quick-prompt hotkey.</p></article>
+                <article class="card feature" data-reveal data-spot style="--accent:#ff8a5b"><div class="ico"><svg><use href="../assets/icons.svg#i-dash"/></svg></div><h3>Dashboard</h3><p>Movable panels for usage and plan limits, statistics, routines and an attention report, in three themes.</p></article>
+                <article class="card feature" data-reveal data-spot style="--accent:#f472b6"><div class="ico"><svg><use href="../assets/icons.svg#i-bell"/></svg></div><h3>Alerts</h3><p>Tray icon, taskbar status, Windows notifications and optional phone alerts through ntfy.</p></article>
+                <article class="card feature" data-reveal data-spot style="--accent:#a78bfa"><div class="ico"><svg><use href="../assets/icons.svg#i-face"/></svg></div><h3>Mascot</h3><p>Three original characters (Shard, Volt and Nyx) in several art styles, including Live2D, as an in-app mascot and an always-on-top desktop pet.</p></article>
+                <article class="card feature" data-reveal data-spot style="--accent:#38bdf8"><div class="ico"><svg><use href="../assets/icons.svg#i-mic"/></svg></div><h3>Voice</h3><p>Spoken replies and speech input with an optional wake word, processed on your PC.</p></article>
+                <article class="card feature" data-reveal data-spot style="--accent:#fb7185"><div class="ico"><svg><use href="../assets/icons.svg#i-pad"/></svg></div><h3>Games</h3><p>Chess against Stockfish and tic-tac-toe against the mascot, for breaks.</p></article>
+            </div>
+        </section>
+
+        <section id="try" class="wrap">
+            <div class="sec-head" data-reveal>
+                <div><span class="eyebrow">Interactive demo</span><h2>Poke around the HUD</h2></div>
+                <p>A tiny HTML mock of the real app, with made-up projects. Click the sidebar.</p>
+            </div>
+            <div class="mock" data-reveal>
+                <div class="mock-side" role="tablist" aria-label="HUD sections">
+                    <button role="tab" aria-selected="true" aria-controls="m-home"><svg><use href="../assets/icons.svg#i-dash"/></svg> Home</button>
+                    <button role="tab" aria-selected="false" aria-controls="m-chat"><svg><use href="../assets/icons.svg#i-chat"/></svg> Session</button>
+                    <button role="tab" aria-selected="false" aria-controls="m-git"><svg><use href="../assets/icons.svg#i-git"/></svg> Git</button>
+                    <button role="tab" aria-selected="false" aria-controls="m-pet"><svg><use href="../assets/icons.svg#i-face"/></svg> Mascot</button>
+                </div>
+                <div class="mock-main">
+                    <div role="tabpanel" id="m-home" class="on">
+                        <div class="prow"><b>roll-and-ruin</b><small>main, 3 changes</small><span class="st">idle</span></div>
+                        <div class="prow"><b>portfolio-site</b><small>feature/hub-page</small><span class="st warn">session running</span></div>
+                        <div class="prow"><b>driftlands</b><small>main, clean</small><span class="st">idle</span></div>
+                        <div class="prow"><b>school-booking</b><small>fix/auth, 1 change</small><span class="st">idle</span></div>
+                    </div>
+                    <div role="tabpanel" id="m-chat">
+                        <div class="chat">
+                            <div class="msg me">Add a dark theme to the settings page.</div>
+                            <div class="msg">Reading <code>src/settings.tsx</code>, then I will add a <code>theme</code> toggle.</div>
+                            <div class="msg"><span class="typing" id="typed"></span></div>
+                        </div>
+                    </div>
+                    <div role="tabpanel" id="m-git">
+                        <div class="diff">
+                            <span class="ctx">src/settings.tsx</span>
+                            <span class="ctx">  const [name, setName] = useState('')</span>
+                            <span class="del">- const theme = 'light'</span>
+                            <span class="add">+ const [theme, setTheme] = useState&lt;'light' | 'dark'&gt;('light')</span>
+                            <span class="add">+ <i style="font-style:normal">&lt;Toggle checked={theme === 'dark'} onChange={...} /&gt;</i></span>
+                            <span class="ctx">  return (</span>
+                        </div>
+                    </div>
+                    <div role="tabpanel" id="m-pet">
+                        <div class="mascot-card">
+                            <div class="orb" aria-hidden="true"></div>
+                            <div><b style="font-family:var(--head)">Volt</b><p style="margin:0.3rem 0 0;color:var(--muted)">Reacts to what the session is doing: thinks while it reads, cheers when tests pass, naps when you are away. Lives in the app and on your desktop.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how" class="wrap">
+            <div class="sec-head" data-reveal>
+                <div><span class="eyebrow">Under the hood</span><h2>How it is built</h2></div>
+                <p>An Electron app with a typed bridge between the processes and shared, tested logic.</p>
+            </div>
+            <div class="arch">
+                <div class="card node" data-reveal data-spot><h3>main</h3><p>Sessions, windows, projects, git, voice and the tray. Runs the <code>query()</code> loop of the Agent SDK for each tab.</p></div>
+                <div class="card node" data-reveal data-spot><h3>preload</h3><p>A typed <code>contextBridge</code> API. The interface can set a secret but never read it back.</p></div>
+                <div class="card node" data-reveal data-spot><h3>renderer</h3><p>The React interface: HUD, mascot, games, charts and themes.</p></div>
+                <div class="card node" data-reveal data-spot><h3>shared</h3><p>IPC contracts and pure logic, covered by Vitest.</p></div>
+            </div>
+
+            <div class="two" style="margin-top:1rem">
+                <div class="card note" data-reveal data-spot style="--accent:#3ddc84">
+                    <h3>Privacy and security</h3>
+                    <ul>
+                        <li>Prompts, and what a session reads to answer them, go to Anthropic.</li>
+                        <li>API keys are encrypted with Electron safeStorage.</li>
+                        <li>Voice audio is processed on your PC and never written to disk.</li>
+                        <li>Context isolation, sandboxing and a strict content security policy.</li>
+                    </ul>
+                </div>
+                <div class="card note" data-reveal data-spot>
+                    <h3>Build it yourself</h3>
+                    <p style="margin:0 0 0.8rem;color:var(--muted);font-size:0.93rem">There are no published releases yet. Needs Windows, Node.js 22.12+ and Git.</p>
+                    <pre class="code"><span>$</span> git clone https://github.com/W1ttyRat/desktop-hub.git
+<span>$</span> cd desktop-hub
+<span>$</span> npm ci
+<span>$</span> npm run dev</pre>
+                </div>
+            </div>
+
+            <figure class="shot" data-reveal style="margin-bottom:0">
+                <img src="img/home.webp" alt="The Desktop Hub home dashboard" width="1600" height="1028" loading="lazy">
+            </figure>
+        </section>
+
+        <section class="contact">
+            <div class="wrap">
+                <h2 data-reveal>See the <span class="grad">code</span>.</h2>
+                <div class="hero-actions" data-reveal>
+                    <a class="btn solid magnetic" href="https://github.com/W1ttyRat/desktop-hub"><svg><use href="../assets/icons.svg#i-github"/></svg> W1ttyRat/desktop-hub</a>
+                    <a class="btn ghost magnetic" href="../">Back to portfolio</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
