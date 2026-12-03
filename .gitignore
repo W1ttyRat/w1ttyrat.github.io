@@ -1,0 +1,10 @@
+# local Claude Code settings and secrets
+.claude/
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
