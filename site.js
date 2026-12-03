@@ -26,13 +26,6 @@
     }
     gsap.registerPlugin(ScrollTrigger);
 
-    // Headline: split into words and slide each one up.
-    document.querySelectorAll('[data-split]').forEach(h => {
-        const words = h.textContent.trim().split(/\s+/);
-        h.innerHTML = words.map(w => `<span class="w"><span>${w}</span></span>`).join(' ');
-        gsap.from(h.querySelectorAll('.w span'), { yPercent: 110, rotate: 4, duration: 0.9, ease: 'power4.out', stagger: 0.07, delay: 0.15 });
-    });
-
     // Scroll reveals: items that enter together are staggered.
     ScrollTrigger.batch('[data-reveal]', {
         start: 'top 88%',

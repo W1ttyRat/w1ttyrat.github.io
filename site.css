@@ -74,8 +74,6 @@ h1, h2, h3 { font-family: var(--head); line-height: 1.08; margin: 0; letter-spac
 /* home hero */
 .hero { padding: clamp(3rem, 8vw, 6.5rem) 0 3rem; }
 .hero h1 { font-size: clamp(2.8rem, 8vw, 6rem); max-width: 14ch; margin: 1.2rem 0 1.4rem; }
-.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
-.hero h1 .w span { display: inline-block; }
 .grad { background: linear-gradient(100deg, var(--hub), var(--hub-2) 55%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p.lede { color: var(--muted); font-size: 1.15rem; max-width: 42rem; margin: 0 0 2rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
